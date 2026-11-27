@@ -1,45 +1,160 @@
-# StudySync V19
+# StudySync – Intelligent Academic Management and Student Productivity System
 
-Version 19 updates full-screen welcome, two-step registration with optional photo, sign-in styling, and the single prominent academic setup card in More. Clearing records continues to open academic setup while retaining the account. Existing academic editors and storage are unchanged. Android build/device testing remains required.
+[![Android Build](https://github.com/OmerShehzad/StudySync/actions/workflows/build.yml/badge.svg?branch=master)](https://github.com/OmerShehzad/StudySync/actions/workflows/build.yml)
+![Platform](https://img.shields.io/badge/Platform-Android-green)
+![Language](https://img.shields.io/badge/Language-Kotlin-purple)
+![UI](https://img.shields.io/badge/UI-Jetpack%20Compose-blue)
+![Version](https://img.shields.io/badge/Version-1.0.0-orange)
 
-# StudySync 1.0 — V17 release candidate
+## Project Overview
 
-Offline Android academic planner by Umar Shehzad. Kotlin, Jetpack Compose, Room and SQLite. Designed for Software Engineering and Data Science students, with support for custom courses.
+StudySync is a native Android application designed to simplify academic management, improve student productivity and support informed academic decision-making.
 
-## Run
-Open the inner StudySync directory in Android Studio, sync Gradle, install SDK 35 if requested, select a device and Run. JDK 17. The archive does not bundle a Gradle wrapper; use Android Studio's compatible Gradle setup. Do not uninstall V16 if you want to retain its local data.
+The application integrates academic planning, course management, performance monitoring, study scheduling and productivity tools into a unified digital workspace.
 
-## Accounts
-Launch → animated splash → Existing member or New member. Register with email and a password of 8–128 characters, then enter profile details and complete the tutorial. Existing members enter email/password to open their workspace. Sign out returns to the splash. Each new account has separate Room and SQLite files, preferences and photo storage. Passwords are salted PBKDF2-HMAC-SHA256 hashes. This is local authentication, not online identity verification or encrypted database storage. No password reset or cloud recovery. V16 users can claim their previous workspace once by registering with the exact previous profile email on the same installation; this is a migration convenience, not verification of ownership. Other new accounts start empty. Email is the fixed account identifier.
+Developed using Kotlin and Jetpack Compose, StudySync combines modern Android development practices with structured software engineering principles.
 
-## Personal data
-More → Set up my academic data. Add courses first, then assignments, timetable, university week, exams, attendance, grades, goals and study history. Course-linked editors offer course selection. Use one final grade per course and attendance 1/0. Analytics use saved records. Clear data affects only the active account and opens setup. Demo generation replaces active academic records after confirmation. Export PDF from Reports; supplementary JSON backup is not a full account backup.
+## Key Features
 
-## Source map
-- MainActivity: splash and account session lifecycle
-- data/LocalAccounts.kt: credentials and storage namespaces
-- data/Database.kt: courses and assignments
-- data/StudyRecords.kt: supplementary SQLite records
-- ui/StudySyncApp.kt: navigation and active workspace
-- ui/screens/AccountScreen.kt: sign-in and registration entry
-- ui/screens/AcademicSetupScreen.kt: guided setup checklist
-- ui/components/RecordEditor.kt: course-linked record entry
-- ui/screens/ReportsScreen.kt: PDF sharing
+- Student registration and authentication
+- Personalised academic dashboard
+- Student profile management
+- Course and semester management
+- Weekly timetable and academic scheduling
+- Assignment and deadline management
+- Examination planning
+- Attendance tracking and risk calculation
+- GPA calculation and simulation
+- Focus timer and study session tracking
+- Academic notes management
+- Goal setting and progress tracking
+- Intelligent study planning
+- Academic reminders
+- Performance analytics and visualisation
+- Academic report generation
+- Data backup and management
+- Light and dark theme support
 
-## Release verification checklist (not executed)
-1. Register account A; add a course, grade and attendance; verify graphs and PDF.
-2. Sign out; register account B; verify empty workspace; load demo data.
-3. Sign out; sign into A; verify A's original records and photo only.
-4. Try incorrect password and duplicate email; verify rejection.
-5. Clear B's data; verify A unaffected; add B's own data and check analytics.
-6. Upgrade V16 without uninstalling; register using its saved email and verify old records.
-7. Test notifications, rotation, process restart, both themes and document sharing on device.
+## Technology Stack
 
-## Limitations
-No Android SDK/Gradle build or device test was available during packaging. Setup is a navigation checklist rather than a single transactional form. Some academic modules still use supplementary SQLite rather than a unified Room schema. Demo/clear operations span two databases and are not atomic. Notifications are approximate, suppressed for inactive accounts, and not restored after reboot. No remember-me, password change, full backup, biometric lock or comprehensive conflict detection. Existing approved design and specification remain in docs; exact visual parity is not certified. Do not publish as verified until device tests pass.
+| Technology | Purpose |
+|---|---|
+| Kotlin | Primary programming language |
+| Jetpack Compose | Native Android user interface |
+| Material Design 3 | User interface design |
+| Room | Local database management |
+| SQLite | Structured data storage |
+| Kotlin Coroutines | Asynchronous operations |
+| Gradle | Build and dependency management |
+| Git and GitHub | Version control |
+| GitHub Actions | Continuous integration |
+| Android Studio | Development environment |
 
-## Version 18
+## System Design
 
-The welcome screen now offers separate registration and sign-in actions. Registration collects name, university, degree level, programme, semester, email and confirmed password before opening the tutorial. Profile photos can be added in Manage profile. The academic workspace provides direct course and assignment entry points and a two-column setup menu. Existing account storage, charts, PDF sharing and week reminders are retained.
+StudySync uses a modular application structure to separate user interface components, academic functionality, data management and supporting services.
 
-Build verification: source review only; Android SDK/Gradle and device tests were not available in the authoring environment. The workspace uses existing editors; not every proposed structured field or edit operation is implemented. Reminders are approximate and not restored after reboot. Backup is supplementary-record only. Local accounts are not cloud accounts.
+The system incorporates reusable components and dedicated screens for academic management and student productivity.
+
+Key design considerations include:
+
+- Modular software development
+- Separation of concerns
+- Persistent academic records
+- Account-specific data management
+- Responsive user interfaces
+- Maintainability and extensibility
+- User experience and accessibility
+
+## Project Documentation
+
+The following reports provide detailed information about the design, development and implementation of StudySync.
+
+| Document | Description |
+|---|---|
+| [Project Report](docs/StudySync_Project_Report.pdf) | Project objectives, requirements, development methodology, system design and evaluation. |
+| [Technical Documentation](docs/StudySync_Technical_Documentation.pdf) | System architecture, database design, implementation and technical specifications. |
+
+## Installation and Setup
+
+### Requirements
+
+- Android Studio
+- Java Development Kit 17
+- Android SDK 35
+- Compatible Android device or emulator
+- Internet connection for initial dependency downloads
+
+### Running the Application
+
+1. Clone the repository:
+
+       git clone https://github.com/OmerShehzad/StudySync.git
+
+2. Open the StudySync project in Android Studio.
+3. Allow Gradle to synchronise the project dependencies.
+4. Install the required Android SDK packages if prompted.
+5. Connect an Android device or launch an emulator.
+6. Select Run to build and launch the application.
+
+## Continuous Integration and Testing
+
+StudySync uses GitHub Actions to automate the Android build and unit testing process.
+
+The workflow includes:
+
+- Source code checkout
+- Java development environment configuration
+- Android SDK configuration
+- Gradle environment setup
+- Debug APK compilation
+- Automated unit test execution
+
+The workflow is triggered automatically when changes are pushed to the repository or pull requests are submitted.
+
+[View GitHub Actions Build History](https://github.com/OmerShehzad/StudySync/actions)
+
+## Application Usage
+
+Users can create a new account or sign in to an existing account to access their academic workspace.
+
+The application supports demonstration records for exploring its functionality and personalised academic records for everyday student use.
+
+## Project Objectives
+
+- Simplify academic organisation and planning.
+- Improve student productivity and time management.
+- Support academic performance monitoring.
+- Provide meaningful insights through academic analytics.
+- Demonstrate practical Android software engineering skills.
+- Deliver an integrated and maintainable student management system.
+
+## Future Enhancements
+
+- Cloud synchronisation
+- Cross-device academic data access
+- Advanced predictive academic analytics
+- Institutional learning management system integration
+- Expanded personalisation and accessibility features
+
+## Developer
+
+**Designed and Developed by Umar Shehzad**
+
+MSc Data Science – Teesside University, United Kingdom
+
+BS Software Engineering – COMSATS University
+
+- [GitHub Profile](https://github.com/OmerShehzad)
+- [Professional Portfolio](https://omershehzad.github.io/)
+
+## Project Status
+
+- Application version: 1.0.0
+- Development version: V19
+- Platform: Android
+- Automated build and unit testing: Successful on workflow run #4
+
+---
+
+StudySync | Academic Management and Student Productivity System
